@@ -1,8 +1,8 @@
 # S.T.A.R.S. (Star Rating Totally Ain't Right, Sorry)
 
-A real-time **tosu!** overlay that replaces osu! standard's single star rating with a detailed breakdown of map difficulty across specific skillsets. 
+An overlay for tosu! that shows in real-time the difficulty of maps on a per-skillset basis in lieu of the standard osu! star rating system. 
 
-Instead of relying on one arbitrary number, **S.T.A.R.S.** parses raw `.osu` beatmap files on the fly and renders a live visual radar chart showing exactly what skills a map demands.
+Rather than depend on an arbitrary number, **S.T.A.R.S.** analyzes `.osu` beatmaps directly and produces a live, visual radar graph that displays the specific skills needed for the beatmap.
 
 ---
 
