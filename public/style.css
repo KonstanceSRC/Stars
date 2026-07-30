@@ -1,0 +1,102 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background: transparent;
+  font-family: "Segoe UI", -apple-system, sans-serif;
+  color: #fff;
+}
+
+#panel {
+  width: 360px;
+  padding: 14px 18px;
+  background: rgba(15, 15, 20, 0.72);
+  border-radius: 10px;
+  backdrop-filter: blur(4px);
+}
+
+#meta {
+  margin-bottom: 10px;
+}
+
+#title {
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#sub {
+  font-size: 12px;
+  color: #b8b8c2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#bars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 52px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+}
+
+.bar-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #d6d6de;
+}
+
+.bar-track {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.4s ease;
+}
+
+.bar-value {
+  font-size: 12px;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar-aim .bar-fill { background: #ff6b8b; }
+.bar-speed .bar-fill { background: #4fc3f7; }
+.bar-stam .bar-fill { background: #ffb74f; }
+.bar-prec .bar-fill { background: #81c784; }
+.bar-tech .bar-fill { background: #ba68f8; }
+.bar-fl .bar-fill { background: #e0e0e0; }
+
+#footer {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #9a9aa4;
+}
+
+#stars {
+  font-weight: 600;
+  color: #f0f0f5;
+}
+
+.connected { color: #81c784; }
+.disconnected { color: #e57373; }
