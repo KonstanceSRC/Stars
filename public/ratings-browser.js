@@ -7,6 +7,7 @@ import {
   computeStamina,
   computeTech,
   computePrecision,
+  computeSpeed,
   round2,
 } from "./rating-math.js";
 import { parseHitObjects } from "./osu-parser.js";
@@ -39,7 +40,7 @@ export function computeRatings(osuFileText, modsNumber) {
     const ratings = {
       stars: round2(attrs.stars),
       aim: round2(attrs.aim ?? 0),
-      speed: round2(attrs.speed ?? 0),
+      speed: round2(computeSpeed(attrs.speed ?? 0)),
       stamina: round2(
         computeStamina(attrs.aim ?? 0, attrs.speed ?? 0, objects, beatmapAttrs.clockRate)
       ),

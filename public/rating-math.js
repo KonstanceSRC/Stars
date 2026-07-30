@@ -63,7 +63,11 @@ export function computeTech(objects, radius, stars, clockRate = 1) {
       ? Math.min(1, stdev(gaps) / mean(gaps))
       : 0;
 
-  return stars * Math.min(1, angleSignal * 1.6 + rhythmSignal * 0.6);
+  return 0.6 * stars * Math.min(1, angleSignal * 1.6 + rhythmSignal * 0.6);
+}
+
+export function computeSpeed(speed) {
+  return speed * 1.3;
 }
 
 export function computePrecision(radius, greatHitWindowMs) {
