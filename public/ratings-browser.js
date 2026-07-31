@@ -4,13 +4,15 @@ import init, {
   BeatmapAttributesBuilder,
 } from "./vendor/rosu_pp_js.js";
 import {
+  analyze,
+  computeAimSpeed,
   computeStamina,
   computeTech,
-  computePrecision,
-  computeSpeed,
+  computeReading,
+  computeOverall,
   round2,
 } from "./rating-math.js";
-import { parseHitObjects } from "./osu-parser.js";
+import { parseHitObjects, parseTimingPoints } from "./osu-parser.js";
 
 let ready = null;
 
@@ -36,20 +38,21 @@ export function computeRatings(osuFileText, modsNumber) {
 
     const radius = 54.4 - 4.48 * beatmapAttrs.cs;
     const objects = parseHitObjects(osuFileText);
+    const timingPoints = parseTimingPoints(osuFileText);
+    const analysis = analyze(objects, radius, timingPoints, beatmapAttrs.clockRate);
+
+    const { aim, speed } = computeAimSpeed(analysis, objects, radius, beatmapAttrs.ar);
+    const tech = computeTech(analysis, objects, radius);
+    const stamina = computeStamina(analysis, objects, tech, beatmapAttrs.clockRate);
+    const reading = computeReading(beatmapAttrs.ar, modsNumber);
 
     const ratings = {
-      stars: round2(attrs.stars),
-      aim: round2(attrs.aim ?? 0),
-      speed: round2(computeSpeed(attrs.speed ?? 0)),
-      stamina: round2(
-        computeStamina(attrs.aim ?? 0, attrs.speed ?? 0, objects, beatmapAttrs.clockRate)
-      ),
-      precision: round2(
-        computePrecision(radius, beatmapAttrs.odGreatHitWindow)
-      ),
-      tech: round2(
-        computeTech(objects, radius, attrs.stars ?? 0, beatmapAttrs.clockRate)
-      ),
+      ksr: round2(computeOverall({ aim, speed, stamina, tech })),
+      aim: round2(aim),
+      speed: round2(speed),
+      stamina: round2(stamina),
+      reading: round2(reading),
+      tech: round2(tech),
       flashlight: round2(attrs.flashlight ?? 0),
       cs: round2(beatmapAttrs.cs),
       ar: round2(beatmapAttrs.ar),

@@ -11,7 +11,7 @@ for (const f of files) {
   rows.push({ file: f, ...r });
 }
 
-const cols = ["file", "stars", "aim", "speed", "stamina", "precision", "tech"];
+const cols = ["file", "ksr", "aim", "speed", "stamina", "reading", "tech"];
 const widths = cols.map((c) =>
   Math.max(c.length, ...rows.map((r) => String(r[c]).length))
 );

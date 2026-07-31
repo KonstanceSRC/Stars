@@ -29,3 +29,32 @@ export function parseHitObjects(osuText) {
   objects.sort((a, b) => a.time - b.time);
   return objects;
 }
+
+export function parseTimingPoints(osuText) {
+  const lines = osuText.split(/\r?\n/);
+  let inTimingPoints = false;
+  const points = [];
+
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (line.startsWith("[")) {
+      inTimingPoints = line === "[TimingPoints]";
+      continue;
+    }
+    if (!inTimingPoints) continue;
+
+    const parts = line.split(",");
+    if (parts.length < 2) continue;
+
+    const time = parseFloat(parts[0]);
+    const beatLength = parseFloat(parts[1]);
+    if (Number.isNaN(time) || Number.isNaN(beatLength)) continue;
+    const uninherited = parts.length >= 7 ? parts[6] === "1" : beatLength > 0;
+
+    points.push({ time, beatLength, uninherited });
+  }
+
+  points.sort((a, b) => a.time - b.time);
+  return points;
+}

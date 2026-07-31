@@ -6,7 +6,7 @@ const SKILLS = [
   { key: "aim", label: "AIM", cls: "bar-aim" },
   { key: "speed", label: "SPD", cls: "bar-speed" },
   { key: "stamina", label: "STAM", cls: "bar-stam" },
-  { key: "precision", label: "PREC", cls: "bar-prec" },
+  { key: "reading", label: "READ", cls: "bar-read" },
   { key: "tech", label: "TECH", cls: "bar-tech" },
 ];
 
@@ -21,7 +21,7 @@ const panelEl = document.getElementById("panel");
 const barsEl = document.getElementById("bars");
 const titleEl = document.getElementById("title");
 const subEl = document.getElementById("sub");
-const starsEl = document.getElementById("stars");
+const ksrEl = document.getElementById("ksr");
 const connEl = document.getElementById("conn");
 
 function render(state) {
@@ -37,7 +37,7 @@ function render(state) {
   if (!state.meta || !state.ratings) {
     titleEl.textContent = state.connected ? "Waiting for a beatmap..." : "Waiting for tosu...";
     subEl.textContent = "";
-    starsEl.textContent = "";
+    ksrEl.textContent = "";
     barsEl.innerHTML = "";
     return;
   }
@@ -45,7 +45,7 @@ function render(state) {
   const { meta, ratings } = state;
   titleEl.textContent = `${meta.artist} - ${meta.title}`;
   subEl.textContent = `[${meta.version}]${meta.mods ? " +" + meta.mods : ""}  CS${ratings.cs} AR${ratings.ar} OD${ratings.od}`;
-  starsEl.textContent = `${ratings.stars}★`;
+  ksrEl.textContent = `${ratings.ksr} KSR`;
 
   const rows = SKILLS.slice();
   if (ratings.flashlight > 0.5) {
@@ -145,8 +145,8 @@ function runDemo() {
   lastVisible = true;
   lastMeta = { title: "Blue Zenith", artist: "xi", version: "FOUR DIMENSIONS", mods: "HDDT" };
   lastRatings = {
-    stars: 6.83, aim: 3.42, speed: 3.71, stamina: 2.95,
-    precision: 4.1, tech: 2.6, flashlight: 0, cs: 4, ar: 10, od: 9,
+    ksr: 19.4, aim: 3.42, speed: 3.71, stamina: 2.95,
+    reading: 4.1, tech: 2.6, flashlight: 0, cs: 4, ar: 10, od: 9,
   };
   render(currentState());
 }

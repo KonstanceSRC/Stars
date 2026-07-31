@@ -81,7 +81,7 @@ html, body {
 .bar-aim .bar-fill { background: #ff6b8b; }
 .bar-speed .bar-fill { background: #4fc3f7; }
 .bar-stam .bar-fill { background: #ffb74f; }
-.bar-prec .bar-fill { background: #81c784; }
+.bar-read .bar-fill { background: #81c784; }
 .bar-tech .bar-fill { background: #ba68f8; }
 .bar-fl .bar-fill { background: #e0e0e0; }
 
@@ -93,7 +93,7 @@ html, body {
   color: #9a9aa4;
 }
 
-#stars {
+#ksr {
   font-weight: 600;
   color: #f0f0f5;
 }
